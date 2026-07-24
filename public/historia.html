@@ -268,9 +268,30 @@ footer{
   .turn-bg{display:none}
   .turn{background-image:url('imagens/caderno-fundo.jpg');background-size:cover;background-position:center}
 }
+
+/* ===== VSL TRAVADA: só o vídeo até terminar ===== */
+body.vsl-locked{overflow:hidden}
+body.vsl-locked .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0}
+body.vsl-locked .hero h1,
+body.vsl-locked .hero .turnline,
+body.vsl-locked .hero .sub,
+body.vsl-locked .cta-block,
+body.vsl-locked .scroll-hint,
+body.vsl-locked main,
+body.vsl-locked .close-band{display:none!important}
+body.vsl-locked .eyebrow{margin-bottom:22px}
+body.vsl-locked .player{max-height:82svh}
+/* botão de play sobre o vídeo (o vídeo fica sem controles = não dá pra pular) */
+.play-ov{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:50%;border:0;background:var(--gold);color:var(--night);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.play-ov svg{width:32px;height:32px;margin-left:4px}
+.play-ov.hide{display:none}
+/* barra de progresso (só visual, não clicável) */
+.vprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.16);z-index:2}
+.vprog-fill{height:100%;width:0;background:var(--gold)}
 </style>
 </head>
 <body>
+<script>document.body.classList.add('vsl-locked')</script>
 
 <div class="hero-band">
   <div class="wrap">
@@ -281,7 +302,11 @@ footer{
       <p class="sub">A explicação que ninguém te deu sobre por que a sua rotina com Deus sempre para na terceira semana.</p>
 
       <div class="player">
-        <video src="videos/historia-vsl-v2.mp4" poster="imagens/caderno-fundo.jpg" title="Você não falhou quinze vezes" controls playsinline preload="none" style="object-fit:contain;background:var(--night-deep)"></video>
+        <video id="vsl" src="videos/historia-vsl-v2.mp4" poster="imagens/caderno-fundo.jpg" title="Você não falhou quinze vezes" playsinline preload="none" style="object-fit:contain;background:var(--night-deep)"></video>
+        <button class="play-ov" id="play-ov" type="button" aria-label="Assistir ao vídeo">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="vprog"><div class="vprog-fill" id="vprog-fill"></div></div>
       </div>
 
       <div class="cta-block">
@@ -426,16 +451,28 @@ footer{
 document.querySelectorAll('.cta').forEach(function(a){
   a.addEventListener('click', function(){ if(window.fbq) fbq('track', 'Lead'); });
 });
-// Pulso dourado no botão do vídeo quando ele termina (ou nos últimos segundos).
+// VSL travada: só o vídeo até terminar; ao concluir, destrava e revela o botão.
 (function(){
-  var v = document.querySelector('.player video');
+  var v = document.getElementById('vsl');
+  var ov = document.getElementById('play-ov');
+  var fill = document.getElementById('vprog-fill');
   var cta = document.getElementById('cta-video');
-  if(!v || !cta) return;
-  var aceso = false;
-  function acender(){ if(aceso) return; aceso = true; cta.classList.add('is-live'); }
-  v.addEventListener('ended', acender);
+  if(!v) return;
+  // Play com som (o clique do usuário libera o áudio).
+  if(ov) ov.addEventListener('click', function(){ ov.classList.add('hide'); v.play(); });
+  // Toque no vídeo pausa/retoma — sem pular.
+  v.addEventListener('click', function(){
+    if(ov && !ov.classList.contains('hide')) return;
+    v.paused ? v.play() : v.pause();
+  });
+  // Barra de progresso (só visual).
   v.addEventListener('timeupdate', function(){
-    if(v.duration && v.currentTime >= v.duration - 3) acender();
+    if(fill && v.duration) fill.style.width = (v.currentTime / v.duration * 100) + '%';
+  });
+  // Ao terminar: destrava a página, revela tudo e acende o botão.
+  v.addEventListener('ended', function(){
+    document.body.classList.remove('vsl-locked');
+    if(cta){ cta.classList.add('is-live'); cta.scrollIntoView({behavior:'smooth', block:'center'}); }
   });
 })();
 </script>
