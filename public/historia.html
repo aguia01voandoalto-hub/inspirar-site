@@ -410,25 +410,40 @@ document.querySelectorAll('.cta').forEach(function(a){
   a.addEventListener('click', function(){ if(window.fbq) fbq('track', 'Lead'); });
 });
 // VSL travada: só o vídeo até terminar; ao concluir, destrava e revela o botão.
+// Também mede o funil no Pixel: começou → 25% → 50% → 75% → terminou.
 (function(){
   var v = document.getElementById('vsl');
   var ov = document.getElementById('play-ov');
   var fill = document.getElementById('vprog-fill');
   var cta = document.getElementById('cta-video');
   if(!v) return;
+  // Dispara um evento no Pixel só uma vez cada.
+  var enviados = {};
+  function pixel(nome){
+    if(enviados[nome] || !window.fbq) return;
+    enviados[nome] = true;
+    fbq('trackCustom', nome);
+  }
   // Play com som (o clique do usuário libera o áudio).
   if(ov) ov.addEventListener('click', function(){ ov.classList.add('hide'); v.play(); });
+  v.addEventListener('play', function(){ pixel('VSLStart'); });
   // Toque no vídeo pausa/retoma — sem pular.
   v.addEventListener('click', function(){
     if(ov && !ov.classList.contains('hide')) return;
     v.paused ? v.play() : v.pause();
   });
-  // Barra de progresso (só visual).
+  // Barra de progresso (visual) + marcos de 25/50/75% no Pixel.
   v.addEventListener('timeupdate', function(){
-    if(fill && v.duration) fill.style.width = (v.currentTime / v.duration * 100) + '%';
+    if(!v.duration) return;
+    var p = v.currentTime / v.duration;
+    if(fill) fill.style.width = (p * 100) + '%';
+    if(p >= 0.25) pixel('VSL25');
+    if(p >= 0.50) pixel('VSL50');
+    if(p >= 0.75) pixel('VSL75');
   });
-  // Ao terminar: destrava a página, revela tudo e acende o botão.
+  // Ao terminar: mede conclusão, destrava a página, revela e acende o botão.
   v.addEventListener('ended', function(){
+    pixel('VSLComplete');
     document.body.classList.remove('vsl-locked');
     if(cta){ cta.classList.add('is-live'); cta.scrollIntoView({behavior:'smooth', block:'center'}); }
   });
