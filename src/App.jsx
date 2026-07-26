@@ -11,7 +11,6 @@ import Presentear from './sections/Presentear.jsx'
 import MomentoMarca from './sections/MomentoMarca.jsx'
 import Footer from './sections/Footer.jsx'
 import PaginaLegal from './pages/PaginaLegal.jsx'
-import BarraAnuncio from './components/BarraAnuncio.jsx'
 import BarraAssinar from './components/BarraAssinar.jsx'
 
 // Rotas de página usam o formato "#/rota" para não conflitar com as
@@ -44,7 +43,6 @@ export default function App() {
 
   return (
     <main>
-      <BarraAnuncio />
       <Hero />
       <Manifesto />
       <CardsDeUso />
