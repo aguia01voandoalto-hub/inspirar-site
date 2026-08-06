@@ -7,7 +7,7 @@ export default function BarraAnuncio() {
   const pais = diaDosPaisAtivo()
   const href = pais ? '/pais' : '/presente'
   const texto = pais
-    ? '🎁 Dia dos Pais: presenteie 12 meses por 12× R$ 14,90 · só até 9/8'
+    ? '🎁 Dia dos Pais: presenteie 12 meses por 12× R$ 8,32 · só até 9/8'
     : '🎁 Presenteie alguém que você ama com 12 meses de inspirar.app'
 
   return (

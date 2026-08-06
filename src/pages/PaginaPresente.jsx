@@ -153,7 +153,7 @@ function BarraFixa() {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="leading-tight">
-          <p className="text-sm font-medium text-creme">12× de R$ 14,90</p>
+          <p className="text-sm font-medium text-creme">12× de R$ 8,32</p>
           <p className="text-[0.7rem] text-creme/60">⚡ Pix · acesso na hora</p>
         </div>
         <a
@@ -203,7 +203,7 @@ export default function PaginaPresente() {
             <div className="mt-9">
               <BotaoCTA className="text-base" />
               <p className="mt-4 text-base text-creme">
-                <strong className="text-dourado">12× de R$ 14,90</strong> · entrega
+                <strong className="text-dourado">12× de R$ 8,32</strong> · entrega
                 digital na hora
               </p>
             </div>
@@ -386,7 +386,7 @@ export default function PaginaPresente() {
             <div className="mt-16 text-center">
               <BotaoCTA />
               <p className="mt-4 text-sm text-creme/70">
-                12× de R$ 14,90 · ⚡ Pix na hora
+                12× de R$ 8,32 · ⚡ Pix na hora
               </p>
             </div>
           </Reveal>
@@ -412,7 +412,7 @@ export default function PaginaPresente() {
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-roxo/70">
               Um presente que realmente marca custa, fácil,{' '}
               <strong className="text-roxo">R$ 150 a R$ 300</strong>. Este custa{' '}
-              <strong className="text-roxo">R$ 14,90 por mês</strong> — e acompanha
+              <strong className="text-roxo">R$ 8,32 por mês</strong> — e acompanha
               a pessoa o ano inteiro.
             </p>
           </Reveal>
@@ -439,20 +439,20 @@ export default function PaginaPresente() {
                 no presente, 12× de
               </p>
               <p className="font-serif text-6xl font-light leading-none text-roxo md:text-7xl">
-                R$ 14,90
+                R$ 8,32
               </p>
               <p className="mt-3 text-sm text-roxo/70">
                 menos de <strong className="text-roxo">R$ 0,50 por dia</strong> · o
                 preço de 1 café
               </p>
-              <p className="mt-1 text-sm text-roxo/55">ou R$ 178,80 à vista</p>
+              <p className="mt-1 text-sm text-roxo/55">ou R$ 99,90 à vista</p>
 
               <div className="my-7 flex flex-wrap justify-center gap-2">
                 <span className="rounded-full px-3 py-1 text-xs font-medium [background:#eaf3de] [color:#2f5610]">
-                  metade do mensal · economize 50%
+                  bem abaixo do mensal · economize 72%
                 </span>
                 <span className="rounded-full bg-roxo/10 px-3 py-1 text-xs font-medium text-roxo">
-                  economize R$ 180 no ano
+                  economize R$ 258 no ano
                 </span>
                 <span className="rounded-full bg-dourado/15 px-3 py-1 text-xs font-medium [color:#9c7c38]">
                   13 meses pelo preço de 12
@@ -464,13 +464,13 @@ export default function PaginaPresente() {
                   href={CHECKOUT_12M_CARD}
                   className="w-full rounded-full bg-roxo px-8 py-4 text-sm font-medium tracking-wide text-creme transition-[filter] duration-300 hover:brightness-125"
                 >
-                  Presentear · 12× de R$ 14,90 →
+                  Presentear · 12× de R$ 8,32 →
                 </a>
                 <a
                   href={CHECKOUT_12M}
                   className="w-full rounded-full border border-roxo/30 px-8 py-4 text-sm font-medium tracking-wide text-roxo transition-colors duration-300 hover:bg-roxo/5"
                 >
-                  Pagar à vista · R$ 178,80
+                  Pagar à vista · R$ 99,90
                 </a>
               </div>
 
@@ -598,13 +598,13 @@ export default function PaginaPresente() {
               href={CHECKOUT_12M_CARD}
               className="rounded-full bg-dourado px-8 py-4 text-sm font-medium tracking-wide text-noite transition-[filter] duration-300 hover:brightness-110"
             >
-              Presentear · 12× de R$ 14,90 →
+              Presentear · 12× de R$ 8,32 →
             </a>
             <a
               href={CHECKOUT_12M}
               className="rounded-full border border-creme/30 px-8 py-4 text-sm font-medium tracking-wide text-creme transition-colors duration-300 hover:bg-creme/10"
             >
-              Pagar à vista · R$ 178,80
+              Pagar à vista · R$ 99,90
             </a>
           </div>
           <div className="mt-5">

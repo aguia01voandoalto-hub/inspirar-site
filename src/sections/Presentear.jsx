@@ -35,7 +35,7 @@ export default function Presentear() {
                   Dê a ele mais que um presente. Dê um caminho.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-creme/70">
-                  12 meses de inspirar.app por 12× de R$ 14,90 — com a trilha
+                  12 meses de inspirar.app por 12× de R$ 8,32 — com a trilha
                   Jornada do Pai e o 13º mês de bônus.
                 </p>
                 <span className="mt-auto pt-5 text-sm font-medium text-dourado group-hover:underline">
