@@ -31,6 +31,14 @@ const DEPOIMENTOS = [
     data: 'No inspirar.app desde 2025',
     foto: '/prints/makely-babora.jpg',
   },
+  {
+    nome: 'Anne Souza',
+    cidade: 'Campo Grande, MS',
+    texto:
+      'Ao acordar já me sinto acolhida. O app veio pra facilitar minha conexão com Deus em meio à correria do dia a dia.',
+    data: 'No inspirar.app desde 2026',
+    foto: '/prints/anne-souza.jpg',
+  },
 ]
 
 export default function Depoimentos({
@@ -72,18 +80,21 @@ export default function Depoimentos({
                   {d.texto}
                 </blockquote>
                 <div className="mt-8 flex items-center gap-4">
-                  {d.foto ? (
-                    <img
-                      src={d.foto}
-                      alt={`Foto de ${d.nome}`}
-                      loading="lazy"
-                      className="h-11 w-11 rounded-full object-cover ring-1 ring-dourado/40"
-                    />
-                  ) : (
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-dourado/15 text-sm font-medium text-dourado ring-1 ring-dourado/40">
-                      {iniciais(d.nome)}
-                    </span>
-                  )}
+                  {/* Iniciais como base; a foto entra por cima. Se a foto não
+                      existir/carregar, o onError remove o <img> e ficam as
+                      iniciais — nunca imagem quebrada. */}
+                  <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-dourado/15 text-sm font-medium text-dourado ring-1 ring-dourado/40">
+                    {iniciais(d.nome)}
+                    {d.foto && (
+                      <img
+                        src={d.foto}
+                        alt={`Foto de ${d.nome}`}
+                        loading="lazy"
+                        onError={(e) => e.currentTarget.remove()}
+                        className="absolute inset-0 h-full w-full rounded-full object-cover"
+                      />
+                    )}
+                  </span>
                   <div>
                     <p className="text-sm font-medium text-creme">{d.nome}</p>
                     <p className="text-xs text-creme/50">{d.cidade}</p>
