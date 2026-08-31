@@ -253,7 +253,7 @@ export default function PaginaAssinar() {
             </Reveal>
           )}
 
-          <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-3xl items-stretch gap-6 md:grid-cols-2">
             {PLANOS.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.12}>
                 <CardPlano p={p} refSlug={ref} bonusAnual={p.id === 'anual' && !!inf} />

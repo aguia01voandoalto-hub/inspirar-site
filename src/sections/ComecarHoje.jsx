@@ -65,7 +65,7 @@ export default function ComecarHoje() {
 
         {/* Planos (âncora) */}
         <Reveal delay={0.15}>
-          <div className="mt-16 grid gap-4 md:grid-cols-3">
+          <div className="mx-auto mt-16 grid max-w-2xl gap-4 md:grid-cols-2">
             {PLANOS.map((p) => (
               <div
                 key={p.nome}
